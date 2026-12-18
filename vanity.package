@@ -1,0 +1,34 @@
+;; vanity.package for dfile, written by `vpm init`. Format: DESIGN.md 5.2.
+;; `#;` comments out the datum after it: delete those two characters to
+;; enable a line. Run `vpm check` when done.
+(package dfile
+  ;; One line, shown by `vpm search`. Required.
+  (description "cross-platform stdio replacement implementing fopencookie")
+  (license "LGPL-2.1-only")
+  (homepage "https://github.com/rnvannatta/dfile")
+
+  ;; vpm packages needed for the same triplet; a minimum version may follow
+  ;; a name.
+  #;(depends some-lib (other-lib 1.2))
+  ;; vpm packages whose programs the build runs; installed for the host
+  ;; triplet and put on PATH.
+  #;(build-depends some-generator)
+  ;; System libraries the build links against, as -l names; checked before
+  ;; building, never installed by vpm.
+  #;(libraries SDL2)
+  ;; Programs that must be on PATH.
+  (tools make)
+
+  ;; Triplets this package builds for. Enable the ones you have tested.
+  (targets x86_64-linux-gnu x86_64-windows-gnu wasm32-emscripten-emscripten)
+
+  ;; Run once per triplet from this directory with the VPM_* variables set
+  ;; (DESIGN.md 6.3). Everything to install goes under $VPM_DEST.
+  (build "make vpm -j$VPM_JOBS")
+  ;; Run by `vpm clean` with the same environment; vpm removes $VPM_DEST
+  ;; itself afterwards.
+  (clean "make clean")
+
+  ;; Per-triplet overrides: any key above may appear and replaces the
+  ;; toplevel one for that triplet.
+  #;(target wasm32-emscripten-emscripten (libraries) (build "make vpm-wasm")))

@@ -21,5 +21,6 @@ core
 *.js
 *.wasm
 *.html
+vpm
 
 !demos/pong/SDL2.dll
